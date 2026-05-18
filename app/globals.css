@@ -1,0 +1,230 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Design tokens ─────────────────────────────────────────────────────────── */
+:root {
+  /* Per-client — overridden by layout.tsx inline style */
+  --accent:       #F5A524;
+  --accent-hover: #E0941A;
+  --accent-soft:  rgba(245, 165, 36, 0.12);
+
+  /* Design system — fixed */
+  --ink:       #0B0D10;
+  --ink-2:     #1A1D22;
+  --ink-3:     #2A2E35;
+  --paper:     #F7F5F0;
+  --paper-2:   #EEEBE2;
+  --paper-3:   #E2DED1;
+  --line:      rgba(11, 13, 16, 0.10);
+  --line-strong: rgba(11, 13, 16, 0.20);
+  --line-dark: rgba(247, 245, 240, 0.10);
+  --muted:     #5C6168;
+  --muted-dark: rgba(247, 245, 240, 0.65);
+
+  /* Shape */
+  --radius:    6px;
+  --radius-lg: 12px;
+}
+
+/* ─── Base ───────────────────────────────────────────────────────────────────── */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  html, body {
+    overflow-x: hidden;
+  }
+
+  body {
+    font-family: var(--font-manrope), "Helvetica Neue", sans-serif;
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--ink);
+    background: var(--paper);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  img { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-bricolage), "Helvetica Neue", sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    margin: 0;
+  }
+
+  h1 { font-size: clamp(2.5rem, 5.5vw, 4.75rem); }
+  h2 { font-size: clamp(2rem,   3.8vw, 3.25rem); }
+  h3 { font-size: clamp(1.25rem,1.8vw, 1.5rem);  letter-spacing: -0.015em; }
+  p  { margin: 0; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ─── Utilities ──────────────────────────────────────────────────────────────── */
+@layer components {
+  .container-custom {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+  @media (max-width: 640px) {
+    .container-custom { padding: 0 20px; }
+  }
+
+  /* Eyebrow label */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-jetbrains), ui-monospace, monospace;
+    font-size: 0.78rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+  }
+  .eyebrow::before {
+    content: '';
+    width: 24px;
+    height: 1px;
+    background: currentColor;
+    flex-shrink: 0;
+  }
+  .eyebrow.on-dark { color: var(--accent); }
+
+  /* Icon bubble */
+  .icon-bubble {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    background: var(--accent-soft);
+    color: var(--accent-hover);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .icon-bubble svg { width: 22px; height: 22px; }
+
+  /* Reveal animation */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.in {
+    opacity: 1;
+    transform: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+  }
+
+  /* Buttons */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-family: var(--font-manrope), sans-serif;
+    font-weight: 600;
+    font-size: 1.05rem;
+    padding: 20px 32px;
+    border-radius: var(--radius);
+    border: 0;
+    cursor: pointer;
+    background: var(--accent);
+    color: var(--ink);
+    box-shadow: 0 1px 0 rgba(0,0,0,.06), 0 8px 20px -8px rgba(245,165,36,.55);
+    transition: transform 0.12s, background 0.15s;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+  .btn-primary:hover {
+    background: var(--accent-hover);
+    transform: translateY(-1px);
+  }
+
+  .btn-ghost-dark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-family: var(--font-manrope), sans-serif;
+    font-weight: 600;
+    font-size: 1.05rem;
+    padding: 20px 32px;
+    border-radius: var(--radius);
+    border: 1px solid var(--line-dark);
+    cursor: pointer;
+    background: transparent;
+    color: var(--paper);
+    transition: border-color 0.15s;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+  .btn-ghost-dark:hover { border-color: var(--paper); }
+
+  .btn-ghost-ink {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-family: var(--font-manrope), sans-serif;
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 16px 26px;
+    border-radius: var(--radius);
+    border: 1px solid var(--line-strong);
+    cursor: pointer;
+    background: transparent;
+    color: var(--ink);
+    transition: border-color 0.15s;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+  .btn-ghost-ink:hover { border-color: var(--ink); }
+
+  /* Link arrow */
+  .link-arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 24px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--ink);
+  }
+  .link-arrow em { font-style: normal; transition: transform 0.2s; }
+
+  /* Legacy — kept so inner pages don't break */
+  .accent-stripe { @apply w-8 h-1 rounded-full bg-accent; }
+  .section-title {
+    @apply mb-4 font-display font-bold;
+    font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .section-subtitle { @apply mb-10 text-lg text-slate-500 leading-relaxed; }
+  .stats-bar { @apply py-14; background-color: var(--ink); }
+  .credential-card {
+    @apply flex items-start gap-3 p-5 rounded-xl bg-white border border-slate-100
+           shadow-sm transition-all duration-300 hover:shadow-md hover:-translate-y-0.5;
+  }
+  .page-hero {
+    @apply relative w-full overflow-hidden;
+    height: clamp(220px, 35vw, 380px);
+  }
+}
